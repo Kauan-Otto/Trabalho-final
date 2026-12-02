@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ARCA: Arquivo e Registro de Controle de Acesso</title>
+    <meta name="description" content="Documentação do sistema ARCA, trabalho final de Programação Orientada a Objetos I (Univille, 2026).">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <a class="pular" href="#ficha">Ir para o conteúdo</a>
+
+    <header class="capa">
+        <div class="capa-texto">
+            <h1>ARCA</h1>
+            <p class="capa-nome">Arquivo e Registro de Controle de Acesso</p>
+            <p class="capa-resumo">Um terminal em Java que decide quem entra em cada setor e quem lê ou destrói cada documento do Departamento de Custódia e Controle, e que registra todas as tentativas.</p>
+            <p class="capa-credito">Trabalho final de Programação Orientada a Objetos I, Univille, 2026.<br>Kauan Otto Schiefelbein e Kauana Ramm.</p>
+        </div>
+
+        <section class="demo" aria-labelledby="demo-titulo">
+            <h2 id="demo-titulo">Um documento, cinco credenciais</h2>
+            <p class="demo-ajuda">Escolha o nível do agente e veja o que o terminal entrega.</p>
+
+            <fieldset class="niveis">
+                <legend>Ler como</legend>
+                <label><input class="nivel-baixo" type="radio" name="nivel" value="1" checked><span>Nível 1</span></label>
+                <label><input class="nivel-baixo" type="radio" name="nivel" value="2"><span>Nível 2</span></label>
+                <label><input class="nivel-alto" type="radio" name="nivel" value="3"><span>Nível 3</span></label>
+                <label><input class="nivel-alto" type="radio" name="nivel" value="4"><span>Nível 4</span></label>
+                <label><input class="nivel-alto" type="radio" name="nivel" value="5"><span>Nível 5</span></label>
+            </fieldset>
+
+            <article class="folha-doc">
+                <p class="doc-titulo">Relatório de caso nº 6 - Arquivo de aço da sala 12</p>
+                <p>Classificação: Nível 2 - Reservado</p>
+                <p>Custódia: ARQ - Arquivo Central | exige Nível 3 - Secreto</p>
+                <hr>
+                <div class="ver-integral">
+                    <p>Objeto: Arquivo de aço de quatro gavetas</p>
+                    <p>Procedimento de contenção: A terceira gaveta devolve pastas que nunca foram guardadas nela. Catalogar o que aparecer e não abrir a gaveta depois das 18h.</p>
+                </div>
+                <div class="ver-tarjado">
+                    <p>Objeto: <span class="so-leitor">conteúdo tarjado</span><span class="tarjas" aria-hidden="true"><i>xxxxxxx</i> <i>xx</i> <i>xxx</i> <i>xx</i> <i>xxxxxx</i> <i>xxxxxxx</i></span></p>
+                    <p>Procedimento de contenção: <span class="so-leitor">conteúdo tarjado</span><span class="tarjas" aria-hidden="true"><i>x</i> <i>xxxxxxxx</i> <i>xxxxxx</i> <i>xxxxxxx</i> <i>xxxxxx</i> <i>xxx</i> <i>xxxxx</i> <i>xxxxx</i> <i>xxxxxxxxx</i> <i>xxxxx</i> <i>xxxxxxxxx</i> <i>x</i> <i>xxx</i> <i>xxxxxxxx</i> <i>x</i> <i>xxx</i> <i>xxxxx</i> <i>x</i> <i>xxxxxx</i> <i>xxxxxx</i> <i>xxx</i> <i>xxxx</i></span></p>
+                </div>
+                <p class="carimbo carimbo-parcial">Acesso parcial</p>
+                <p class="carimbo carimbo-integral">Acesso integral</p>
+                <p class="carimbo carimbo-expurgado">Expurgado</p>
+            </article>
+
+            <p class="resposta resposta-n1">Nível 1 não cobre a classificação do documento, que é Nível 2. O terminal entrega o conteúdo tarjado e registra a leitura como negada.</p>
+            <p class="resposta resposta-n2">Nível 2 cobre a classificação, mas não entra no Arquivo Central, que exige Nível 3. O conteúdo continua tarjado.</p>
+            <p class="resposta resposta-integral">A credencial cobre a classificação e o setor de custódia. O terminal entrega o conteúdo completo e libera o expurgo.</p>
+            <p class="resposta resposta-expurgado">Documento expurgado. O conteúdo foi destruído no arquivo e não volta para nenhum nível; o registro do documento continua no acervo.</p>
+
+            <div class="expurgo">
+                <label class="acao"><input type="checkbox" id="expurgo"><span class="rotulo-expurgar">Expurgar documento</span><span class="rotulo-restaurar">Restaurar o exemplo</span></label>
+                <p class="expurgo-negado">Expurgo negado: só quem tem acesso integral pode expurgar.</p>
+            </div>
+        </section>
+    </header>
+
+    <nav class="abas" aria-label="Seções da documentação">
+        <a href="#ficha">Ficha</a>
+        <a href="#requisitos">Requisitos</a>
+        <a href="#regras">Regras de acesso</a>
+        <a href="#diagrama">Diagrama UML</a>
+        <a href="#conceitos">Conceitos de OO</a>
+        <a href="#dados">Arquivos</a>
+        <a href="#execucao">Execução</a>
+    </nav>
+
+    <main class="processo">
+
+        <section id="ficha" aria-labelledby="titulo-ficha">
+            <h2 id="titulo-ficha">Ficha do projeto</h2>
+            <dl class="ficha">
+                <div>
+                    <dt>Nome do projeto</dt>
+                    <dd>ARCA: Arquivo e Registro de Controle de Acesso</dd>
+                </div>
+                <div>
+                    <dt>Tema escolhido</dt>
+                    <dd>Controle de acesso a setores e custódia de documentos sigilosos. O cenário é o Departamento de Custódia e Controle, inspirado no jogo Control.</dd>
+                </div>
+                <div>
+                    <dt>Descrição do problema</dt>
+                    <dd>
+                        <p>O Departamento guarda memorandos e relatórios sobre objetos que não se comportam como deveriam. Parte desse material só pode ser lida por quem tem autorização, e alguns setores do prédio só admitem agentes de nível alto.</p>
+                        <p>Feito em papel, esse controle falha em três pontos. Nada garante que um documento sigiloso chegue só a quem pode lê-lo. A portaria de cada setor depende de conferir listas à mão. E ninguém consegue responder depois quem tentou entrar onde, quem leu o quê ou quem mandou destruir um documento.</p>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Objetivo do sistema</dt>
+                    <dd>
+                        <p>Reunir em um único terminal o cadastro de agentes, setores e documentos, e decidir cada entrada em setor, leitura e expurgo de documento pelo nível de autorização do agente.</p>
+                        <p>Quem não tem autorização ainda descobre que o documento existe, mas recebe o conteúdo tarjado. Toda tentativa, liberada ou negada, fica registrada. Os dados ficam em arquivos e continuam disponíveis depois que o programa é fechado.</p>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Equipe</dt>
+                    <dd>Kauan Otto Schiefelbein e Kauana Ramm</dd>
+                </div>
+                <div>
+                    <dt>Disciplina</dt>
+                    <dd>Programação Orientada a Objetos I, Engenharia de Software, Univille, 2026. Professor Leanderson André.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section id="requisitos" aria-labelledby="titulo-requisitos">
+            <h2 id="titulo-requisitos">Requisitos funcionais</h2>
+            <p>O número entre parênteses é a opção do menu que atende ao requisito.</p>
+            <div class="rolagem">
+                <table class="requisitos">
+                    <thead>
+                        <tr>
+                            <th scope="col">Código</th>
+                            <th scope="col">Requisito</th>
+                            <th scope="col">Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="grupo"><th colspan="3" scope="colgroup">Agentes</th></tr>
+                        <tr>
+                            <td>RF01</td>
+                            <td>Cadastrar agente (2)</td>
+                            <td>O sistema deve cadastrar um agente com matrícula, nome e nível de autorização, e recusar matrícula repetida ou não positiva.</td>
+                        </tr>
+                        <tr>
+                            <td>RF02</td>
+                            <td>Listar agentes (3)</td>
+                            <td>O sistema deve listar os agentes em ordem de matrícula, com nome e nível.</td>
+                        </tr>
+                        <tr>
+                            <td>RF03</td>
+                            <td>Alterar nível (4)</td>
+                            <td>O sistema deve permitir trocar o nível de autorização de um agente já cadastrado.</td>
+                        </tr>
+                        <tr>
+                            <td>RF04</td>
+                            <td>Desligar agente (5)</td>
+                            <td>O sistema deve remover um agente do cadastro depois de uma confirmação, mantendo na auditoria o que ele já fez.</td>
+                        </tr>
+                        <tr>
+                            <td>RF05</td>
+                            <td>Apresentar credencial (1)</td>
+                            <td>O sistema deve identificar pela matrícula o agente que está operando o terminal. Entradas, leituras e expurgos são feitos em nome dele.</td>
+                        </tr>
+
+                        <tr class="grupo"><th colspan="3" scope="colgroup">Setores</th></tr>
+                        <tr>
+                            <td>RF06</td>
+                            <td>Cadastrar setor (6)</td>
+                            <td>O sistema deve cadastrar um setor com código, nome e nível exigido para entrar, e recusar código repetido.</td>
+                        </tr>
+                        <tr>
+                            <td>RF07</td>
+                            <td>Listar setores (7)</td>
+                            <td>O sistema deve listar os setores com o nível que cada um exige.</td>
+                        </tr>
+                        <tr>
+                            <td>RF08</td>
+                            <td>Solicitar entrada (8)</td>
+                            <td>O sistema deve liberar a entrada quando o nível do agente é igual ou maior que o exigido pelo setor, e negar nos outros casos, informando os dois níveis.</td>
+                        </tr>
+
+                        <tr class="grupo"><th colspan="3" scope="colgroup">Arquivo de documentos</th></tr>
+                        <tr>
+                            <td>RF09</td>
+                            <td>Arquivar documento (9 e 10)</td>
+                            <td>O sistema deve arquivar memorandos e relatórios de caso com título, classificação e setor de custódia, e atribuir um número de protocolo sequencial.</td>
+                        </tr>
+                        <tr>
+                            <td>RF10</td>
+                            <td>Listar acervo (11)</td>
+                            <td>O sistema deve listar os documentos com protocolo, tipo, título, classificação, setor e a marca de expurgado, sem mostrar o conteúdo.</td>
+                        </tr>
+                        <tr>
+                            <td>RF11</td>
+                            <td>Consultar documento (12)</td>
+                            <td>O sistema deve entregar o conteúdo completo a quem tem nível para a classificação e para o setor de custódia, e o conteúdo tarjado aos demais.</td>
+                        </tr>
+                        <tr>
+                            <td>RF12</td>
+                            <td>Expurgar documento (13)</td>
+                            <td>O sistema deve permitir que um agente com acesso integral destrua o conteúdo de um documento depois de uma confirmação. O documento continua no acervo, marcado como expurgado.</td>
+                        </tr>
+
+                        <tr class="grupo"><th colspan="3" scope="colgroup">Auditoria</th></tr>
+                        <tr>
+                            <td>RF13</td>
+                            <td>Registrar tentativas</td>
+                            <td>O sistema deve gravar cada tentativa de entrada, leitura e expurgo com data, hora, resultado, agente e recurso.</td>
+                        </tr>
+                        <tr>
+                            <td>RF14</td>
+                            <td>Consultar histórico (14 e 15)</td>
+                            <td>O sistema deve mostrar o histórico completo ou só as linhas de uma matrícula.</td>
+                        </tr>
+
+                        <tr class="grupo"><th colspan="3" scope="colgroup">Dados</th></tr>
+                        <tr>
+                            <td>RF15</td>
+                            <td>Guardar e recuperar dados</td>
+                            <td>O sistema deve gravar agentes, setores e documentos em arquivo a cada alteração e carregá-los ao iniciar.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="regras" aria-labelledby="titulo-regras">
+            <h2 id="titulo-regras">Regras de acesso</h2>
+            <p>Os níveis de autorização vão de 1 a 5: Ostensivo, Reservado, Secreto, Ultrassecreto e Diretoria. Um nível atende a uma exigência quando é igual ou maior que ela.</p>
+            <div class="rolagem">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Operação</th>
+                            <th scope="col">Regra</th>
+                            <th scope="col">Quando a regra falha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Entrar em um setor</th>
+                            <td>O nível do agente atende ao nível exigido pelo setor.</td>
+                            <td>A entrada é negada.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Ler um documento</th>
+                            <td>O nível do agente atende à classificação do documento e o agente pode entrar no setor de custódia.</td>
+                            <td>O conteúdo sai tarjado. No memorando, remetente e destinatário continuam visíveis; no relatório de caso, nada do conteúdo aparece.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Expurgar um documento</th>
+                            <td>A mesma da leitura: só expurga quem lê o documento inteiro.</td>
+                            <td>O expurgo é negado e o documento fica como estava.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>As três operações passam pelo mesmo método, <code>autorizar</code>, da classe <code>Departamento</code>. Ele recebe qualquer objeto que implemente a interface <code>Restrito</code>, pergunta se o acesso é permitido e grava o resultado na auditoria.</p>
+        </section>
+
+        <section id="diagrama" aria-labelledby="titulo-diagrama">
+            <h2 id="titulo-diagrama">Diagrama de classes UML</h2>
+            <p>O diagrama está dividido em quatro figuras. A primeira mostra os 17 tipos do sistema (classes, enumerações, a interface e o record) e todos os relacionamentos. As outras três abrem cada parte com atributos e métodos. Clique em uma figura para abri-la em tamanho real.</p>
+
+            <div class="rolagem">
+                <table class="notacao">
+                    <caption>Notação usada nas figuras</caption>
+                    <tbody>
+                        <tr><th scope="row">+ &nbsp;-&nbsp; #</th><td>Público, privado e protegido.</td></tr>
+                        <tr><th scope="row">Sublinhado</th><td>Atributo ou método estático.</td></tr>
+                        <tr><th scope="row">Itálico</th><td>Método abstrato.</td></tr>
+                        <tr><th scope="row">Linha cheia com triângulo</th><td>Herança: a ponta fica na superclasse.</td></tr>
+                        <tr><th scope="row">Linha tracejada com triângulo</th><td>Realização: a ponta fica na interface.</td></tr>
+                        <tr><th scope="row">Losango preenchido</th><td>Composição: o losango fica na classe que cria e guarda as partes.</td></tr>
+                        <tr><th scope="row">Seta cheia</th><td>Associação: a classe de origem guarda uma referência ao destino.</td></tr>
+                        <tr><th scope="row">Seta tracejada</th><td>Dependência: a origem usa o destino sem guardá-lo como atributo.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <figure>
+                <a href="diagramas/visao-geral.png"><img src="diagramas/visao-geral.png" width="1889" height="1333" alt="Visão geral com as 17 classes agrupadas nos pacotes terminal, servico, persistencia e modelo. Main cria Terminal e Departamento. Terminal usa Departamento. Departamento é composto por agentes, setores, documentos, três repositórios e a auditoria. Os três repositórios herdam de RepositorioCsv. Setor e Documento realizam a interface Restrito. Memorando e RelatorioDeCaso herdam de Documento."></a>
+                <figcaption>Figura 1. Visão geral: todas as classes, com os pacotes e os relacionamentos. Fonte em Mermaid: <a href="diagramas/visao-geral.mmd">visao-geral.mmd</a>.</figcaption>
+            </figure>
+
+            <figure>
+                <a href="diagramas/modelo.png"><img src="diagramas/modelo.png" width="1763" height="2355" alt="Pacote modelo com atributos e métodos de Operacao, RegistroAcesso, Restrito, Documento, Agente, Memorando, RelatorioDeCaso, Setor e NivelAutorizacao."></a>
+                <figcaption>Figura 2. Pacote <code>modelo</code>: as entidades do domínio. Fonte: <a href="diagramas/modelo.mmd">modelo.mmd</a>.</figcaption>
+            </figure>
+
+            <figure>
+                <a href="diagramas/servico-terminal.png"><img src="diagramas/servico-terminal.png" width="1366" height="1066" alt="Classes Main, Terminal e Departamento com atributos e métodos. Main cria as outras duas e Terminal guarda uma referência a Departamento."></a>
+                <figcaption>Figura 3. Pacotes <code>servico</code> e <code>terminal</code>, mais a classe <code>Main</code>. Fonte: <a href="diagramas/servico-terminal.mmd">servico-terminal.mmd</a>.</figcaption>
+            </figure>
+
+            <figure>
+                <a href="diagramas/persistencia.png"><img src="diagramas/persistencia.png" width="1465" height="607" alt="Pacote persistencia: a classe RepositorioCsv e as subclasses RepositorioAgentes, RepositorioSetores e RepositorioDocumentos, além de Auditoria. As quatro classes concretas fazem parte de Departamento."></a>
+                <figcaption>Figura 4. Pacote <code>persistencia</code>: leitura e escrita dos arquivos. Fonte: <a href="diagramas/persistencia.mmd">persistencia.mmd</a>.</figcaption>
+            </figure>
+
+            <h3>Classes e responsabilidades</h3>
+            <div class="rolagem">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Pacote</th>
+                            <th scope="col">Classe</th>
+                            <th scope="col">Responsabilidade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="rowgroup" rowspan="9">modelo</th><td><code>NivelAutorizacao</code></td><td>Enumeração dos cinco níveis. Sabe dizer se um nível atende a uma exigência.</td></tr>
+                        <tr><td><code>Operacao</code></td><td>Enumeração das operações auditadas: entrada, leitura e expurgo.</td></tr>
+                        <tr><td><code>Restrito</code></td><td>Interface de tudo o que tem acesso controlado: decide se um agente passa e se descreve para a auditoria.</td></tr>
+                        <tr><td><code>Agente</code></td><td>Pessoa do Departamento, com matrícula, nome e nível.</td></tr>
+                        <tr><td><code>Setor</code></td><td>Área do prédio com um nível mínimo de entrada.</td></tr>
+                        <tr><td><code>Documento</code></td><td>Classe abstrata com o que todo documento tem: protocolo, título, classificação, setor de custódia e a situação de expurgo. Define a leitura e o expurgo; cada tipo decide o que mostrar e o que destruir.</td></tr>
+                        <tr><td><code>Memorando</code></td><td>Documento com remetente, destinatário e mensagem. Tarja só a mensagem.</td></tr>
+                        <tr><td><code>RelatorioDeCaso</code></td><td>Documento com objeto investigado e procedimento de contenção. Tarja os dois.</td></tr>
+                        <tr><td><code>RegistroAcesso</code></td><td>Record imutável com uma tentativa de acesso. Monta a linha que vai para a auditoria.</td></tr>
+                        <tr><th scope="rowgroup" rowspan="5">persistencia</th><td><code>RepositorioCsv</code></td><td>Classe base que lê e grava as linhas de um arquivo CSV. As subclasses convertem entre linha e objeto.</td></tr>
+                        <tr><td><code>RepositorioAgentes</code></td><td>Converte agentes para <code>agentes.csv</code> e de volta.</td></tr>
+                        <tr><td><code>RepositorioSetores</code></td><td>Converte setores para <code>setores.csv</code> e de volta.</td></tr>
+                        <tr><td><code>RepositorioDocumentos</code></td><td>Converte documentos para <code>documentos.csv</code> e de volta, criando a subclasse certa conforme o tipo gravado.</td></tr>
+                        <tr><td><code>Auditoria</code></td><td>Acrescenta linhas a <code>auditoria.txt</code> e lê o histórico, completo ou filtrado por matrícula.</td></tr>
+                        <tr><th scope="row">servico</th><td><code>Departamento</code></td><td>Guarda agentes, setores e documentos em memória, aplica as regras de acesso, grava cada alteração e registra cada tentativa.</td></tr>
+                        <tr><th scope="row">terminal</th><td><code>Terminal</code></td><td>Menu de texto: lê as opções, valida o que foi digitado e mostra os resultados.</td></tr>
+                        <tr><th scope="row">(raiz)</th><td><code>Main</code></td><td>Ponto de entrada: cria o <code>Departamento</code> e inicia o <code>Terminal</code>.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="conceitos" aria-labelledby="titulo-conceitos">
+            <h2 id="titulo-conceitos">Conceitos de orientação a objetos aplicados</h2>
+            <div class="rolagem">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Conceito</th>
+                            <th scope="col">Onde aparece</th>
+                            <th scope="col">Para que serve aqui</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Encapsulamento</th>
+                            <td>Todas as classes do pacote <code>modelo</code></td>
+                            <td>Os atributos são privados e só mudam por métodos da própria classe. A marca de expurgado não tem setter: só muda pelo método <code>expurgar</code>, que destrói o conteúdo no mesmo passo.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Herança</th>
+                            <td><code>Memorando</code> e <code>RelatorioDeCaso</code> estendem <code>Documento</code>; os três repositórios estendem <code>RepositorioCsv</code></td>
+                            <td>O que é comum fica escrito uma vez na superclasse.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Classe abstrata</th>
+                            <td><code>Documento</code></td>
+                            <td><code>Documento</code> define os passos de ler, expurgar e gravar, e deixa para cada tipo métodos abstratos como <code>conteudoIntegral</code>, <code>conteudoTarjado</code> e <code>destruirConteudo</code>.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Interface</th>
+                            <td><code>Restrito</code>, implementada por <code>Setor</code> e <code>Documento</code></td>
+                            <td>Setor e documento respondem à mesma pergunta, <code>permiteAcesso</code>, cada um com a sua regra.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Polimorfismo</th>
+                            <td><code>Departamento.autorizar</code>, <code>Documento.lerComo</code> e <code>Documento.paraCsv</code></td>
+                            <td><code>autorizar</code> recebe um <code>Restrito</code> sem saber se é setor ou documento. <code>lerComo</code> e <code>paraCsv</code> chamam métodos que só as subclasses implementam.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Enumeração</th>
+                            <td><code>NivelAutorizacao</code> e <code>Operacao</code></td>
+                            <td>Os níveis têm atributos e comportamento próprios, como <code>atende</code>.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Imutabilidade</th>
+                            <td><code>RegistroAcesso</code> é um record</td>
+                            <td>Uma linha de auditoria não muda depois de criada.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Coleções</th>
+                            <td><code>Map</code> em <code>Departamento</code>; <code>List</code> e <code>ArrayList</code> nos repositórios e nas listagens</td>
+                            <td>O mapa encontra um item pela chave e impede chaves repetidas. Foi usado o <code>TreeMap</code>, que mantém as chaves em ordem, para as listagens saírem ordenadas.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Composição e associação</th>
+                            <td><code>Departamento</code> com seus agentes, setores, documentos e repositórios; <code>Documento</code> com seu <code>Setor</code></td>
+                            <td>O Departamento cria e guarda as partes. O documento só aponta para um setor que existe sem ele.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Sobrescrita</th>
+                            <td><code>toString</code> nas entidades; métodos abstratos nas subclasses</td>
+                            <td>Cada objeto sabe se apresentar nas listagens.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="dados" aria-labelledby="titulo-dados">
+            <h2 id="titulo-dados">Arquivos de dados</h2>
+            <p>Os quatro arquivos ficam na pasta <code>dados</code>, na raiz do projeto. O repositório já traz alguns agentes, setores e documentos de exemplo.</p>
+            <p>Os três CSV são lidos com <code>Files.readAllLines</code> quando o programa inicia e regravados inteiros com <code>Files.write</code> a cada alteração. A auditoria só cresce: cada linha entra com <code>Files.writeString</code> e a opção <code>APPEND</code>. A consulta por matrícula lê todas as linhas e separa as do agente pedido. A pasta <code>dados</code> precisa existir; um arquivo que falte é criado vazio.</p>
+            <div class="rolagem">
+                <table class="arquivos">
+                    <thead>
+                        <tr>
+                            <th scope="col">Arquivo</th>
+                            <th scope="col">Campos, separados por ponto e vírgula</th>
+                            <th scope="col">Exemplo de linha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><code>agentes.csv</code></th>
+                            <td>matrícula; nome; nível</td>
+                            <td><code>1003;Ayla Vasconcelos;SECRETO</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><code>setores.csv</code></th>
+                            <td>código; nome; nível exigido</td>
+                            <td><code>CONT;Contenção;ULTRASSECRETO</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="rowgroup" rowspan="2"><code>documentos.csv</code></th>
+                            <td>MEMORANDO; protocolo; título; classificação; código do setor; expurgado; remetente; destinatário; mensagem</td>
+                            <td><code>MEMORANDO;2;Ruído no corredor 4;RESERVADO;PESQ;false;Davi Nogueira;Chefia de Pesquisa;O zumbido…</code></td>
+                        </tr>
+                        <tr>
+                            <td>RELATORIO; protocolo; título; classificação; código do setor; expurgado; objeto; procedimento</td>
+                            <td><code>RELATORIO;4;Extintor do bloco C;ULTRASSECRETO;CONT;false;Extintor de incêndio…;A temperatura…</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><code>auditoria.txt</code></th>
+                            <td>Texto livre, uma tentativa por linha: data e hora, resultado, operação, agente e recurso</td>
+                            <td><code>[30/11/2026 16:54:20] NEGADO | ENTRADA | agente 1005 Marina Teles | Setor CONT - Contenção</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Um ponto e vírgula digitado em um campo é trocado por vírgula, para não quebrar as colunas. Quando um documento é expurgado, o que vai para o arquivo são as tarjas: o texto original deixa de existir também em disco.</p>
+        </section>
+
+        <section id="execucao" aria-labelledby="titulo-execucao">
+            <h2 id="titulo-execucao">Como executar</h2>
+            <p>O projeto usa só a biblioteca padrão do Java e precisa do JDK 17 ou mais recente. Foi testado no JDK 21.</p>
+
+            <h3>No IntelliJ IDEA</h3>
+            <p>Abra a pasta do projeto e execute a classe <code>Main</code>. A pasta <code>dados</code> é procurada no diretório de trabalho, que no IntelliJ é a raiz do projeto.</p>
+
+            <h3>Pelo terminal</h3>
+            <p>Na raiz do projeto:</p>
+<pre><code>javac -d out -sourcepath src src/Main.java
+java -cp out Main</code></pre>
+
+            <h3>Roteiro de demonstração</h3>
+            <p>Com os dados de exemplo, esta sequência passa pelas principais funções.</p>
+            <ol class="roteiro">
+                <li>Opção 1, matrícula 1005. Marina Teles tem Nível 1.</li>
+                <li>Opção 8, setor CONT. A entrada é negada, porque a Contenção exige Nível 4.</li>
+                <li>Opção 12, protocolo 2. O memorando aparece com remetente e destinatário, e a mensagem tarjada.</li>
+                <li>Opção 1, matrícula 1004, e opção 12, protocolo 6. Davi Nogueira tem o Nível 2 da classificação, mas o relatório está no Arquivo Central, que exige Nível 3: conteúdo tarjado.</li>
+                <li>Opção 1, matrícula 1001, e opção 12, protocolo 6. A Diretoria lê tudo.</li>
+                <li>Opção 13, protocolo 6, confirmar com S. O relatório é expurgado.</li>
+                <li>Opção 14. O histórico mostra todas as tentativas, inclusive as negadas.</li>
+                <li>Opção 0, executar de novo e opção 11. O relatório 6 continua marcado como expurgado.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>ARCA, trabalho final de Programação Orientada a Objetos I. Kauan Otto Schiefelbein e Kauana Ramm, Univille, 2026.</p>
+    </footer>
+</body>
+</html>

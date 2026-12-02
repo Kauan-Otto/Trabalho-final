@@ -1,0 +1,74 @@
+classDiagram
+    direction TB
+
+    namespace terminal {
+        class Terminal
+    }
+
+    namespace servico {
+        class Departamento
+    }
+
+    namespace persistencia {
+        class RepositorioCsv
+        class RepositorioAgentes
+        class RepositorioSetores
+        class RepositorioDocumentos
+        class Auditoria
+    }
+
+    namespace modelo {
+        class NivelAutorizacao {
+            <<enumeration>>
+        }
+        class Operacao {
+            <<enumeration>>
+        }
+        class Restrito {
+            <<interface>>
+        }
+        class Agente
+        class Setor
+        class Documento {
+            <<abstract>>
+        }
+        class Memorando
+        class RelatorioDeCaso
+        class RegistroAcesso {
+            <<record>>
+        }
+    }
+
+    class Main
+
+    Restrito <|.. Setor
+    Restrito <|.. Documento
+    Documento <|-- Memorando
+    Documento <|-- RelatorioDeCaso
+    Restrito ..> Agente : avalia
+    Documento "0..*" --> "1" Setor : setor
+    Agente "0..*" --> "1" NivelAutorizacao : nivel
+    Setor "0..*" --> "1" NivelAutorizacao : nivelExigido
+    Documento "0..*" --> "1" NivelAutorizacao : nivel
+    RegistroAcesso "0..*" --> "1" Agente : agente
+    Operacao "1" <-- "0..*" RegistroAcesso : operacao
+    RegistroAcesso "0..*" --> "1" Restrito : recurso
+    RepositorioCsv <|-- RepositorioAgentes
+    RepositorioCsv <|-- RepositorioSetores
+    RepositorioCsv <|-- RepositorioDocumentos
+    RepositorioAgentes ..> Agente : cria
+    RepositorioSetores ..> Setor : cria
+    RepositorioDocumentos ..> Documento : cria
+    Auditoria ..> RegistroAcesso : grava
+    Departamento "1" *-- "0..*" Agente : agentes
+    Departamento "1" *-- "0..*" Setor : setores
+    Departamento "1" *-- "0..*" Documento : documentos
+    Departamento "1" *-- "1" RepositorioAgentes
+    Departamento "1" *-- "1" RepositorioSetores
+    Departamento "1" *-- "1" RepositorioDocumentos
+    Departamento "1" *-- "1" Auditoria
+    Departamento ..> RegistroAcesso : cria
+    Terminal "1" --> "1" Departamento : departamento
+    Terminal "1" --> "0..1" Agente : credencial
+    Main ..> Departamento : cria
+    Main ..> Terminal : cria

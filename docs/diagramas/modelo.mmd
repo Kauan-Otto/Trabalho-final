@@ -1,0 +1,133 @@
+classDiagram
+    direction TB
+
+    class RegistroAcesso {
+        <<record>>
+        -LocalDateTime dataHora
+        -Agente agente
+        -Operacao operacao
+        -Restrito recurso
+        -boolean liberado
+        +paraLinha() String
+    }
+
+    class Restrito {
+        <<interface>>
+        +permiteAcesso(Agente) boolean
+        +getDescricao() String
+    }
+
+    class Operacao {
+        <<enumeration>>
+        ENTRADA
+        LEITURA
+        EXPURGO
+    }
+
+    class Documento {
+        <<abstract>>
+        -int protocolo
+        -String titulo
+        -NivelAutorizacao nivel
+        -Setor setor
+        -boolean expurgado
+        +Documento(int, String, NivelAutorizacao, Setor)
+        +getTipo()* String
+        #marcador()* String
+        #conteudoIntegral()* String
+        #conteudoTarjado()* String
+        #conteudoCsv()* String
+        #destruirConteudo()* void
+        +getProtocolo() int
+        +getNivel() NivelAutorizacao
+        +getSetor() Setor
+        +isExpurgado() boolean
+        +permiteAcesso(Agente) boolean
+        +getDescricao() String
+        +lerComo(Agente) String
+        +expurgar() void
+        #tarjar(String) String
+        +paraCsv() String
+        +toString() String
+    }
+
+    class Agente {
+        -int matricula
+        -String nome
+        -NivelAutorizacao nivel
+        +Agente(int, String, NivelAutorizacao)
+        +getMatricula() int
+        +getNome() String
+        +getNivel() NivelAutorizacao
+        +setNivel(NivelAutorizacao) void
+        +possuiNivel(NivelAutorizacao) boolean
+        +paraCsv() String
+        +toString() String
+    }
+
+    class Memorando {
+        -String remetente
+        -String destinatario
+        -String mensagem
+        +Memorando(int, String, NivelAutorizacao, Setor, String, String, String)
+        +getTipo() String
+        #marcador() String
+        #conteudoIntegral() String
+        #conteudoTarjado() String
+        #conteudoCsv() String
+        #destruirConteudo() void
+        -montar(String) String
+    }
+
+    class RelatorioDeCaso {
+        -String objeto
+        -String procedimento
+        +RelatorioDeCaso(int, String, NivelAutorizacao, Setor, String, String)
+        +getTipo() String
+        #marcador() String
+        #conteudoIntegral() String
+        #conteudoTarjado() String
+        #conteudoCsv() String
+        #destruirConteudo() void
+        -montar(String, String) String
+    }
+
+    class Setor {
+        -String codigo
+        -String nome
+        -NivelAutorizacao nivelExigido
+        +Setor(String, String, NivelAutorizacao)
+        +getCodigo() String
+        +getNivelExigido() NivelAutorizacao
+        +permiteAcesso(Agente) boolean
+        +getDescricao() String
+        +paraCsv() String
+        +toString() String
+    }
+
+    class NivelAutorizacao {
+        <<enumeration>>
+        OSTENSIVO
+        RESERVADO
+        SECRETO
+        ULTRASSECRETO
+        DIRETORIA
+        -int grau
+        -String rotulo
+        +getGrau() int
+        +atende(NivelAutorizacao) boolean
+        +descricao() String
+    }
+
+    Restrito <|.. Setor
+    Restrito <|.. Documento
+    Documento <|-- Memorando
+    Documento <|-- RelatorioDeCaso
+    Restrito ..> Agente : avalia
+    Documento "0..*" --> "1" Setor : setor
+    Agente "0..*" --> "1" NivelAutorizacao : nivel
+    Setor "0..*" --> "1" NivelAutorizacao : nivelExigido
+    Documento "0..*" --> "1" NivelAutorizacao : nivel
+    RegistroAcesso "0..*" --> "1" Agente : agente
+    Operacao "1" <-- "0..*" RegistroAcesso : operacao
+    RegistroAcesso "0..*" --> "1" Restrito : recurso

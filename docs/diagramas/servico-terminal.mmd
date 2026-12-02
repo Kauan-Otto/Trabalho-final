@@ -1,0 +1,76 @@
+classDiagram
+    direction LR
+
+    class Main {
+        +main(String[])$ void
+    }
+
+    class Terminal {
+        -Scanner entrada
+        -Departamento departamento
+        -Agente credencial
+        +Terminal(Departamento)
+        +iniciar() void
+        -exibirMenu() void
+        -executar(int) void
+        -apresentarCredencial() void
+        -cadastrarAgente() void
+        -listarAgentes() void
+        -alterarNivel() void
+        -desligarAgente() void
+        -cadastrarSetor() void
+        -listarSetores() void
+        -solicitarEntrada() void
+        -arquivarMemorando() void
+        -arquivarRelatorio() void
+        -listarAcervo() void
+        -consultarDocumento() void
+        -expurgarDocumento() void
+        -historicoDoAgente() void
+        -exibirLinhas(String, List~String~) void
+        -cabecalho(String, int) void
+        -recusar(String) void
+        -borda() void
+        -linha() void
+        -confirmar(String) boolean
+        -aguardar() void
+        -lerInteiro(String) int
+        -ehInteiro(String) boolean
+        -lerTexto(String) String
+        -lerNivel(String) NivelAutorizacao
+    }
+
+    class Departamento {
+        -Map~Integer, Agente~ agentes
+        -Map~String, Setor~ setores
+        -Map~Integer, Documento~ documentos
+        -RepositorioAgentes repositorioAgentes
+        -RepositorioSetores repositorioSetores
+        -RepositorioDocumentos repositorioDocumentos
+        -Auditoria auditoria
+        +Departamento(String)
+        +cadastrarAgente(int, String, NivelAutorizacao) Agente
+        +buscarAgente(int) Agente
+        +listarAgentes() List~Agente~
+        +alterarNivel(Agente, NivelAutorizacao) void
+        +desligarAgente(Agente) void
+        +cadastrarSetor(String, String, NivelAutorizacao) Setor
+        +buscarSetor(String) Setor
+        +listarSetores() List~Setor~
+        +solicitarEntrada(Agente, Setor) boolean
+        +arquivarMemorando(String, NivelAutorizacao, Setor, String, String, String) Documento
+        +arquivarRelatorio(String, NivelAutorizacao, Setor, String, String) Documento
+        +buscarDocumento(int) Documento
+        +listarDocumentos() List~Documento~
+        +consultarDocumento(Agente, Documento) String
+        +expurgarDocumento(Agente, Documento) boolean
+        +historico() List~String~
+        +historicoDoAgente(int) List~String~
+        -arquivar(Documento) void
+        -proximoProtocolo() int
+        -autorizar(Agente, Operacao, Restrito) boolean
+    }
+
+    Terminal "1" --> "1" Departamento : departamento
+    Main ..> Departamento : cria
+    Main ..> Terminal : cria

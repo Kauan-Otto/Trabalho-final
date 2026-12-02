@@ -1,0 +1,45 @@
+classDiagram
+    direction TB
+
+    class RepositorioCsv {
+        -Path caminho
+        +RepositorioCsv(String)
+        #lerLinhas() List~String~
+        #gravarLinhas(List~String~) void
+    }
+
+    class RepositorioAgentes {
+        +RepositorioAgentes(String)
+        +carregar() List~Agente~
+        +salvar(List~Agente~) void
+    }
+
+    class RepositorioSetores {
+        +RepositorioSetores(String)
+        +carregar() List~Setor~
+        +salvar(List~Setor~) void
+    }
+
+    class RepositorioDocumentos {
+        +RepositorioDocumentos(String)
+        +carregar(Map~String, Setor~) List~Documento~
+        +salvar(List~Documento~) void
+    }
+
+    class Auditoria {
+        -Path caminho
+        +Auditoria(String)
+        +registrar(RegistroAcesso) void
+        +historico() List~String~
+        +historicoDoAgente(int) List~String~
+    }
+
+    class Departamento
+
+    RepositorioCsv <|-- RepositorioAgentes
+    RepositorioCsv <|-- RepositorioSetores
+    RepositorioCsv <|-- RepositorioDocumentos
+    RepositorioAgentes "1" --* "1" Departamento
+    RepositorioSetores "1" --* "1" Departamento
+    RepositorioDocumentos "1" --* "1" Departamento
+    Auditoria "1" --* "1" Departamento
